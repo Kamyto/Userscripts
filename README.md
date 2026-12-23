@@ -1,0 +1,70 @@
+<h1 align="center">Userscripts</h1>
+
+<p align="center">Three scripts for watching videos in the browser.</p>
+
+| | Script | What it does | |
+|:---:|---|---|:---:|
+| <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on every site | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
+| <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema+ icon"> | **[YouTube Cinema+](#youtube-cinema)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
+| <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema+ icon"> | **[Twitch Cinema+](#twitch-cinema)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
+
+## How to install
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. In Chrome and Edge, open the details page of the Tampermonkey extension and allow user scripts (or turn on developer mode in older versions).
+3. Click **Install** in the table above and confirm in the page that opens.
+
+Tampermonkey then checks this repository and installs new versions by itself.
+
+## YouPlayer
+
+Replaces the video players of websites with a single one: full-width progress bar, controls in round pills and keyboard shortcuts.
+
+- Speed, quality, subtitles, audio language, picture-in-picture and download, when the video allows them
+- Preview over the progress bar on plain video files
+- Theatre mode in full screen: crops the black bars, for example with a film on a 21:9 screen
+- Steps aside while the site shows an ad
+- Off by default on social networks. It does not run on YouTube, Twitch and the main subscription services (Netflix, Disney+, Prime Video...)
+
+| Key | Action |
+|---|---|
+| <kbd>Alt</kbd> + <kbd>N</kbd> | Turn the player on or off on this site |
+| <kbd>Space</kbd> or <kbd>K</kbd> | Play or pause |
+| <kbd>←</kbd> <kbd>→</kbd> | Back or forward 5 seconds |
+| <kbd>J</kbd> <kbd>L</kbd> | Back or forward 10 seconds |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Volume |
+| <kbd>M</kbd> | Mute |
+| <kbd>0</kbd> - <kbd>9</kbd> | Jump to 0-90% of the video |
+| <kbd>F</kbd> | Full screen |
+| <kbd>Z</kbd> | Theatre mode, in full screen |
+| <kbd>I</kbd> | Picture-in-picture |
+| <kbd>C</kbd> | Subtitles |
+| <kbd>&lt;</kbd> <kbd>&gt;</kbd> | Speed |
+
+## YouTube Cinema+
+
+The player fills the whole window, and the rest of YouTube is right below it: scroll down for the search bar, the description and the comments.
+
+- <kbd>T</kbd> switches between the full window and the classic view
+- Your choice is remembered after the browser restarts
+- YouTube's Ambient mode keeps working
+
+## Twitch Cinema+
+
+The stream fills the window, and the chat floats over it on a transparent, blurred background. The rest of Twitch is right below: scroll down to reach it.
+
+- Favorite channels pinned in the top bar and in the sidebar, with their live status. The star in the top bar adds or removes the open channel
+- Tidier top bar, with the search in the middle and no promo buttons
+- Settings for the opacity and blur of the chat, the search bar, the refresh of the favorites and the animations
+- <kbd>Alt</kbd> + <kbd>T</kbd> goes back to Twitch's own theatre mode
+
+## Credits
+
+- YouTube Cinema+ is based on [Resize YT To Window Size](https://github.com/Zren/ResizeYoutubePlayerToWindowSize) by Zren (MIT).
+- YouPlayer includes a small copy of the [Roboto](https://github.com/googlefonts/roboto-3-classic) font (SIL Open Font License 1.1).
+
+These scripts are not affiliated with YouTube, Twitch or any other site.
+
+## License
+
+[MIT](LICENSE)
