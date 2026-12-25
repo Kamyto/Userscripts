@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouPlayer
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      1.7.1
+// @version      1.7.2
 // @description  Replaces custom site video players with one clean player: full-width progress bar, controls in round pills and keyboard shortcuts. Alt+N turns it on/off (remembered per site; off by default on social networks).
 // @author       Kamyto
 // @license      MIT
@@ -71,6 +71,7 @@
   const isTop = window === window.top, social = SOCIAL.test(location.hostname);
   let on = !social, fill = false, carry = 0, frameZoom = 1, pageZoom = 1, linked = isTop, timer = 0, ui = null, msgL = null, dirty = true, waiting = false, found = null;
   let hoverV = null, engaged = null, fsV = null, dragT = null, lastSeek = 0; // fsV: the video in full screen
+  let away = false; // the browser window is not the active one
   let eatClick = false; // the click that closes the menu must not also play/pause
   const roots = new Set();       // WeakRefs to page shadow roots
   const videos = new Set();      // videos driven by this player
@@ -937,11 +938,12 @@
     if (wait > 20) return (ui.idle = setTimeout(idle, wait)); // there was activity meanwhile
     if (busy() || ui.host.matches(':hover') || (v.paused && hoverV === v)) return (ui.idle = setTimeout(idle, 1000));
     hideUI();
-    if (hoverV === v) cursor(v, true); // hide the cursor too
+    if (hoverV === v && !away) cursor(v, true); // hide the cursor too; not in an inactive window, where Chrome wouldn't bring it back
   }
 
   function leave() {
     if (!ui) return;
+    if (ui.v) cursor(ui.v, false); // visible again when the pointer comes back
     ui.leftAt = performance.now();
     clearTimeout(ui.idle);
     ui.idle = setTimeout(idle, 300);
@@ -1404,7 +1406,12 @@
     if (open) { closeMenu(); eatClick = true; }
   }, true);
   // ...and when the page loses focus: another window or app, an embedded frame, another tab.
-  addEventListener('blur', closeMenu);
+  addEventListener('blur', () => {
+    closeMenu();
+    away = !document.hasFocus(); // still focused: the focus only went to an embedded frame
+    if (away && ui?.v) cursor(ui.v, false);
+  });
+  addEventListener('focus', () => { away = false; if (on && hoverV) showUI(hoverV); });
   document.addEventListener('visibilitychange', () => document.hidden && closeMenu());
 
   addEventListener('pointermove', (e) => {
