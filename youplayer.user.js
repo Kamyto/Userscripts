@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouPlayer
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      1.7.2
-// @description  Replaces custom site video players with one clean player: full-width progress bar, controls in round pills and keyboard shortcuts. Alt+N turns it on/off (remembered per site; off by default on social networks).
+// @version      1.8.0
+// @description  Replaces custom site video players with one clean player: full-width progress bar, controls in round pills and keyboard shortcuts. Off until you enable it for a site, from the Tampermonkey menu or with Alt+N.
 // @author       Kamyto
 // @license      MIT
 // @homepageURL  https://github.com/Kamyto/Userscripts
@@ -25,12 +25,17 @@
 // @exclude      *://*.dazn.com/*
 // @exclude      *://*.crunchyroll.com/*
 // @run-at       document-start
-// @grant        none
+// @grant        unsafeWindow
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @grant        GM_unregisterMenuCommand
 // ==/UserScript==
 
 /*
- * Alt+N   player on/off for the current site (remembered, embedded players included); also in the gear menu.
- *         It starts off on social networks (see SOCIAL): their feeds have controls of their own. So do their posts embedded elsewhere.
+ * On/off  it starts off everywhere: "Enable on this site" in the Tampermonkey menu, or Alt+N, turns it on for the whole site
+ *         (remembered, subdomains and embedded players included). The same entry, Alt+N or the gear menu turn it off again.
+ *         Social posts embedded in other sites keep their own controls (see SOCIAL).
  * Mouse   click = play/pause, double click = full screen, wheel over the volume or the speed slider changes them
  *         right click: no browser menu (its "Show all controls" would bring them back); Shift+right click opens it
  * Keys    (pointer over the video, after clicking it, or the only video on the page while it's on screen)
@@ -54,7 +59,7 @@
   const ACCENT = '#00b4ff';
   const EASE = 'cubic-bezier(.33,1,.68,1)'; // every animation: smooth ease-out (cubic), no overshoot
   const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-  const MIN_W = 200, MIN_H = 110, RATIO = 0.6, BAR_H = 80, TICK = 250, STORE = 'nvp-off', MSG = '__nvp';
+  const MIN_W = 200, MIN_H = 110, RATIO = 0.6, BAR_H = 80, TICK = 250, SITES = 'sites', MSG = '__nvp';
   const GRID = [0.03, 0.2, 0.5, 0.8, 0.97]; // hit-test points over the video (fractions of width/height)
   const BLOCK = ['click', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'contextmenu'];
   const ATTRS = ['controls', 'disablepictureinpicture'];
@@ -68,8 +73,9 @@
       transform:none!important;opacity:1!important}.nvp-fs::backdrop{background:#000}`;
 
   const SOCIAL = /(^|\.)((tiktok|instagram|facebook|threads|twitter|reddit|snapchat|pinterest|linkedin|tumblr|douyin)\.[a-z.]{2,6}|x\.com|bsky\.app|vk\.com|9gag\.com)$/;
-  const isTop = window === window.top, social = SOCIAL.test(location.hostname);
-  let on = !social, fill = false, carry = 0, frameZoom = 1, pageZoom = 1, linked = isTop, timer = 0, ui = null, msgL = null, dirty = true, waiting = false, found = null;
+  const page = unsafeWindow; // the page's own window: the script's one is a wrapper
+  const isTop = page === page.top, social = SOCIAL.test(location.hostname);
+  let on = false, fill = false, carry = 0, frameZoom = 1, pageZoom = 1, linked = isTop, timer = 0, ui = null, msgL = null, dirty = true, waiting = false, found = null;
   let hoverV = null, engaged = null, fsV = null, dragT = null, lastSeek = 0; // fsV: the video in full screen
   let away = false; // the browser window is not the active one
   let eatClick = false; // the click that closes the menu must not also play/pause
@@ -88,12 +94,40 @@
   const started = new WeakSet(); // videos that have played at least once
   const langs = new Map();       // language code -> name
   const skip = { dir: 0, n: 0, at: 0 }; // arrow-key seeks adding up
-  if (isTop) try { on = (localStorage.getItem(STORE) ?? +social) != 1; } catch {} // '1' off, '0' on, nothing: the site's default
+
+  // The sites where the player is on, by main domain: www.example.com and video.example.com are both example.com.
+  const here = location.hostname || location.protocol; // local files have no host name
+  const covers = (site) => here === site || here.endsWith('.' + site);
+  function mainDomain() { // the shortest domain the browser accepts a cookie for (removed at once): it knows .co.uk, github.io...
+    const parts = here.split('.');
+    for (let i = parts.length - 2; i > 0; i--) {
+      const d = parts.slice(i).join('.');
+      try {
+        document.cookie = `nvp=1;domain=${d}`;
+        if (!/(^|; )nvp=1/.test(document.cookie)) continue;
+        document.cookie = `nvp=;domain=${d};max-age=0`;
+        return d;
+      } catch {}
+    }
+    return here.replace(/^www\./, '');
+  }
+  function remember() {
+    const others = GM_getValue(SITES, []).filter((site) => !covers(site));
+    GM_setValue(SITES, on ? [...others, mainDomain()] : others);
+  }
+  if (isTop) {
+    on = GM_getValue(SITES, []).some(covers);
+    try { // up to 1.7 the choice was in the site's own storage: '0' = turned on by hand
+      const old = localStorage.getItem('nvp-off');
+      if (old != null) localStorage.removeItem('nvp-off');
+      if (old === '0' && !on) { on = true; remember(); }
+    } catch {}
+  }
 
   // hls.js loaded as a global script: remember which video each instance plays into.
   try {
     let Hls;
-    Object.defineProperty(window, 'Hls', {
+    Object.defineProperty(page, 'Hls', {
       configurable: true,
       get: () => Hls,
       set(H) {
@@ -950,7 +984,7 @@
   }
 
   // ------------------------------------------------------------------ quality
-  const vjsOf = (v) => { const el = v.closest('.video-js'); return el && window.videojs?.getPlayer?.(el); }; // Video.js player of a video
+  const vjsOf = (v) => { const el = v.closest('.video-js'); return el && page.videojs?.getPlayer?.(el); }; // Video.js player of a video
   const vhsOf = (vjs) => vjs?.tech?.({ IWillNotUseThisInPlugins: true })?.vhs; // its HLS/DASH engine
   const seq = (list) => Array.from({ length: list?.length || 0 }, (_, i) => list[i]); // array-like -> array
 
@@ -981,7 +1015,7 @@
             (pc?.playlistController_ || pc?.masterPlaylistController_)?.fastQualityChange_?.();
           } };
       }
-      const jwEl = v.closest('.jwplayer'), jw = jwEl?.id && window.jwplayer?.(jwEl.id), jl = jw?.getQualityLevels?.();
+      const jwEl = v.closest('.jwplayer'), jw = jwEl?.id && page.jwplayer?.(jwEl.id), jl = jw?.getQualityLevels?.();
       if (jl?.length > 1) return { items: jl.map((l, i) => item(l, i === jw.getCurrentQuality())), pick: (k) => jw.setCurrentQuality(k) };
     } catch {}
     const src = [...v.querySelectorAll('source')]
@@ -1298,7 +1332,8 @@
     const before = largest(players());
     on = value;
     if (isTop) {
-      try { on === !social ? localStorage.removeItem(STORE) : localStorage.setItem(STORE, on ? '0' : '1'); } catch {}
+      remember();
+      command();
       broadcast({ on, fb: feedback, social });
     }
     if (on) { found = around = null; dirty = true; findRoots(document); scan(); }
@@ -1309,12 +1344,19 @@
     flags(box, { act: !on, off: !on });
     setTimeout(() => flags(box, { act: on }), 220);
   }
-  const toggleOn = () => (linked && !isTop ? post(window.top, 'toggle') : setOn(!on, true));
+  const toggleOn = () => (linked && !isTop ? post(page.top, 'toggle') : setOn(!on, true));
+
+  let entry; // in the Tampermonkey menu, for the whole page: embedded frames follow
+  function command() {
+    if (entry != null) GM_unregisterMenuCommand(entry);
+    entry = GM_registerMenuCommand(on ? 'Disable on this site' : 'Enable on this site', toggleOn);
+  }
+  if (isTop) command();
 
   // ------------------------------------------------------------------ frames
   // The top page owns the on/off state and passes it to every embedded frame (cross-origin too).
   const post = (w, data) => { try { w.postMessage({ [MSG]: data }, '*'); } catch {} };
-  const broadcast = (data, w = window) => {
+  const broadcast = (data, w = page) => {
     for (let i = 0; i < w.length; i++) if (w[i]) { post(w[i], data); broadcast(data, w[i]); }
   };
 
@@ -1323,12 +1365,12 @@
     if (d == null) return;
     if (d === 'hello' && isTop) return post(e.source, { on, social, dpr: devicePixelRatio });
     if (d === 'toggle' && isTop) return setOn(!on, true);
-    if (typeof d.on === 'boolean' && !isTop && e.source === window.top) { linked = true; setOn(d.on && (!social || d.social || !!d.fb), d.fb); } // a social post embedded elsewhere: only on request
-    if (d.dpr && !isTop && e.source === window.top) frameZoom = devicePixelRatio / d.dpr; // zoom the parent put on this frame
+    if (typeof d.on === 'boolean' && !isTop && e.source === page.top) { linked = true; setOn(d.on && (!social || d.social), d.fb); } // not in a social post embedded elsewhere
+    if (d.dpr && !isTop && e.source === page.top) frameZoom = devicePixelRatio / d.dpr; // zoom the parent put on this frame
   });
   if (!isTop) {
-    post(window.top, 'hello');
-    addEventListener('resize', () => post(window.top, 'hello')); // zoom or screen changed: ask again
+    post(page.top, 'hello');
+    addEventListener('resize', () => post(page.top, 'hello')); // zoom or screen changed: ask again
   }
 
   // ------------------------------------------------------------------ events
@@ -1455,6 +1497,7 @@
     ['resize', 'fullscreenchange', 'visibilitychange'].forEach((t) => addEventListener(t, changed));
     document.documentElement.addEventListener('mouseleave', () => { hoverV = null; leave(); });
     setInterval(() => on && (videos.size || waiting || carry) && scan(), 1000); // pages without videos: nothing to do
+    found = null; // a frame can be turned on while it still loads: look again, now that the page is complete
     scan();
   }
 
