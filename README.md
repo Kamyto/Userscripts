@@ -4,7 +4,7 @@
 
 | | Script | What it does | |
 |:---:|---|---|:---:|
-| <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on every site | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
+| <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on the sites you choose | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
 | <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema+ icon"> | **[YouTube Cinema+](#youtube-cinema)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
 | <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema+ icon"> | **[Twitch Cinema+](#twitch-cinema)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
 
@@ -24,7 +24,8 @@ Replaces the video players of websites with a single one: full-width progress ba
 - Preview over the progress bar on plain video files
 - Theatre mode in full screen: crops the black bars, for example with a film on a 21:9 screen
 - Steps aside while the site shows an ad
-- Off by default on social networks. It does not run on YouTube, Twitch and the main subscription services (Netflix, Disney+, Prime Video...)
+- Off until you want it: open the site, click the Tampermonkey icon and choose **Enable on this site**. It stays on for the whole site, until you choose **Disable on this site**
+- It does not run on YouTube, Twitch and the main subscription services (Netflix, Disney+, Prime Video...)
 
 | Key | Action |
 |---|---|
