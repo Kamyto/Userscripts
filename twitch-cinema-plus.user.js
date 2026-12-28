@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Cinema+
 // @namespace    local.twitch-fullwindow-favorites
-// @version      6.2.2
+// @version      6.2.3
 // @description  The video fills the window above the Twitch header, with the chat floating over it on a transparent, blurred background. Favorite channels are pinned in the top bar and at the top of the sidebar. The top bar is tidied up without moving Twitch's own buttons. Settings panel included.
 // @author       Kamyto
 // @license      MIT
@@ -22,7 +22,7 @@
    down for the rest of the site). Theatre mode is turned off once when a channel opens; turned on by you (Alt+T),
    the layout steps aside. If Twitch changes its page and the video ends up wrong, this part switches itself off.
    Favorites: the star in the top bar pins/unpins the open channel; Tampermonkey menu to edit the list.
-   Top bar: compact search in the middle, promo buttons hidden; Twitch's buttons are restyled, never moved.
+   Top bar: compact search in the middle, Bits and ad-free buttons hidden; Twitch's buttons are restyled, never moved.
    Settings: the sliders button next to the star, or the Tampermonkey menu. Changes apply at once, in every open tab. */
 
 (() => {
@@ -143,8 +143,8 @@ ${C} .chat-room__content div:has(> div > [class*="community-highlight-stack__scr
 ${C} .chat-room__content div:has(> div > div > [class*="community-highlight-stack__scroll-area"]) { position: relative !important; top: auto !important; }
 ${P}.${CHAT_OPEN} ${PLAYER} .player-controls { padding-right: 34rem !important; }
 
-/* ===== Top bar: promo buttons and "More" hidden, compact search, centered on wide windows ===== */
-${RIGHT} > :has([data-a-target="prime-offers-icon"]), ${RIGHT} > :has([data-a-target="top-nav-get-bits-button"]),
+/* ===== Top bar: Bits, ad-free and "More" buttons hidden (Luna / Prime offers stays), compact search, centered on wide windows ===== */
+${RIGHT} > :has([data-a-target="top-nav-get-bits-button"]),
 ${RIGHT} > :has([data-a-target="tw-core-button-label-text"]):not(:has([data-a-target="login-button"], [data-a-target="signup-button"], [data-a-target="user-menu-toggle"])),
 ${LEFT} > :has([data-a-target="ellipsis-button"]) { display: none !important; }
 ${SEARCH} [data-a-target="nav-search-box"] { width: var(--tfp-search-w) !important; max-width: 100% !important; }
