@@ -24,7 +24,7 @@ Replaces the video players of websites with a single one: full-width progress ba
 - Preview over the progress bar on plain video files
 - Theatre mode in full screen: crops the black bars, for example with a film on a 21:9 screen
 - Steps aside while the site shows an ad
-- Off until you want it: open the site, click the Tampermonkey icon and choose **Enable on this site**. It stays on for the whole site, until you choose **Disable on this site**
+- Off until you want it: open a page with a video, click the Tampermonkey icon and choose **Enable on this site**. It stays on for the whole site, until you choose **Disable on this site**. On pages without a video the entry is not there
 - It does not run on YouTube, Twitch and the main subscription services (Netflix, Disney+, Prime Video...)
 
 | Key | Action |
