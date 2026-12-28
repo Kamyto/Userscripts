@@ -54,7 +54,7 @@ The player fills the whole window, and the rest of YouTube is right below it: sc
 The stream fills the window, and the chat floats over it on a transparent, blurred background. The rest of Twitch is right below: scroll down to reach it.
 
 - Favorite channels pinned in the top bar and in the sidebar, with their live status. The star in the top bar adds or removes the open channel
-- Tidier top bar, with the search in the middle and no promo buttons
+- Tidier top bar, with the search in the middle and without the Bits and ad-free buttons. The Luna button, to claim the Prime games, stays
 - Settings for the opacity and blur of the chat, the search bar, the refresh of the favorites and the animations
 - <kbd>Alt</kbd> + <kbd>T</kbd> goes back to Twitch's own theatre mode
 
