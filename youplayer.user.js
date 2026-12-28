@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouPlayer
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      1.8.0
+// @version      1.8.1
 // @description  Replaces custom site video players with one clean player: full-width progress bar, controls in round pills and keyboard shortcuts. Off until you enable it for a site, from the Tampermonkey menu or with Alt+N.
 // @author       Kamyto
 // @license      MIT
@@ -35,6 +35,7 @@
 /*
  * On/off  it starts off everywhere: "Enable on this site" in the Tampermonkey menu, or Alt+N, turns it on for the whole site
  *         (remembered, subdomains and embedded players included). The same entry, Alt+N or the gear menu turn it off again.
+ *         The entry is there only while the page has a video this player can take over; without one, Alt+N turns nothing on.
  *         Social posts embedded in other sites keep their own controls (see SOCIAL).
  * Mouse   click = play/pause, double click = full screen, wheel over the volume or the speed slider changes them
  *         right click: no browser menu (its "Show all controls" would bring them back); Shift+right click opens it
@@ -223,7 +224,7 @@
   };
   const mine = new Set(); // videos whose class we just changed ourselves (the hidden cursor): not a page change
   const mo = new MutationObserver((ms) => {
-    if (!on) return;
+    if (!on) return void (found = null); // off: only the search for videos, once a second (see offer)
     let nodes = false, now = false, any = false;
     for (const m of ms) {
       const t = m.target;
@@ -1344,14 +1345,26 @@
     flags(box, { act: !on, off: !on });
     setTimeout(() => flags(box, { act: on }), 220);
   }
-  const toggleOn = () => (linked && !isTop ? post(page.top, 'toggle') : setOn(!on, true));
+  const toggle = () => (on || hasVideo()) && setOn(!on, true);
+  const toggleOn = () => (linked && !isTop ? post(page.top, 'toggle') : toggle());
 
-  let entry; // in the Tampermonkey menu, for the whole page: embedded frames follow
-  function command() {
-    if (entry != null) GM_unregisterMenuCommand(entry);
-    entry = GM_registerMenuCommand(on ? 'Disable on this site' : 'Enable on this site', toggleOn);
+  // The entry in the Tampermonkey menu, for the whole page: there only while the page, or a frame in it, has a video.
+  let has, label = '', entry; // has: a video in this very document
+  const id = Math.random(), framesWith = new Map(); // top page: the frames that have one, by the id each document gives itself
+  function offer() {
+    if (document.hidden) return;
+    const now = videos.size > 0 || collect().some(eligible);
+    if (now !== has) { has = now; if (!isTop) post(page.top, { has, id, social }); }
+    if (isTop) command();
   }
-  if (isTop) command();
+  function command() {
+    for (const [k, w] of framesWith) if (w.closed) framesWith.delete(k); // the frame was removed
+    const next = !has && !framesWith.size ? '' : on ? 'Disable on this site' : 'Enable on this site';
+    if (next === label) return;
+    if (label) GM_unregisterMenuCommand(entry);
+    if ((label = next)) entry = GM_registerMenuCommand(label, toggleOn);
+  }
+  const hasVideo = () => { offer(); return has || framesWith.size > 0; };
 
   // ------------------------------------------------------------------ frames
   // The top page owns the on/off state and passes it to every embedded frame (cross-origin too).
@@ -1364,12 +1377,18 @@
     const d = e.data?.[MSG];
     if (d == null) return;
     if (d === 'hello' && isTop) return post(e.source, { on, social, dpr: devicePixelRatio });
-    if (d === 'toggle' && isTop) return setOn(!on, true);
+    if (d === 'toggle' && isTop) return toggle();
+    if (typeof d.has === 'boolean' && isTop) { // a social post in another site doesn't count: it is never taken over
+      if (!d.has) framesWith.delete(d.id); // sent while leaving, it can come without its source
+      else if (e.source && (!d.social || social)) framesWith.set(d.id, e.source);
+      return command();
+    }
     if (typeof d.on === 'boolean' && !isTop && e.source === page.top) { linked = true; setOn(d.on && (!social || d.social), d.fb); } // not in a social post embedded elsewhere
     if (d.dpr && !isTop && e.source === page.top) frameZoom = devicePixelRatio / d.dpr; // zoom the parent put on this frame
   });
   if (!isTop) {
     post(page.top, 'hello');
+    addEventListener('pagehide', () => { if (has) post(page.top, { has: has = false, id }); }); // the frame moves to another page
     addEventListener('resize', () => post(page.top, 'hello')); // zoom or screen changed: ask again
   }
 
@@ -1389,6 +1408,7 @@
 
   addEventListener('keydown', (e) => {
     if (e.code === 'KeyN' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) { // AltGr = Ctrl+Alt
+      if (isTop && !on && !hasVideo()) return; // nothing to turn on: the key is the site's
       consume(e);
       if (!e.repeat) toggleOn();
       return;
@@ -1496,9 +1516,13 @@
     findRoots(document);
     ['resize', 'fullscreenchange', 'visibilitychange'].forEach((t) => addEventListener(t, changed));
     document.documentElement.addEventListener('mouseleave', () => { hoverV = null; leave(); });
-    setInterval(() => on && (videos.size || waiting || carry) && scan(), 1000); // pages without videos: nothing to do
+    setInterval(() => {
+      if (on && (videos.size || waiting || carry)) scan(); // pages without videos: nothing to do
+      offer();
+    }, 1000);
     found = null; // a frame can be turned on while it still loads: look again, now that the page is complete
     scan();
+    offer();
   }
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init, { once: true }) : init();
