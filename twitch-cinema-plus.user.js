@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Cinema+
 // @namespace    local.twitch-fullwindow-favorites
-// @version      6.2.3
+// @version      6.2.4
 // @description  The video fills the window above the Twitch header, with the chat floating over it on a transparent, blurred background. Favorite channels are pinned in the top bar and at the top of the sidebar. The top bar is tidied up without moving Twitch's own buttons. Settings panel included.
 // @author       Kamyto
 // @license      MIT
@@ -11,7 +11,7 @@
 // @downloadURL  https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js
 // @match        https://www.twitch.tv/*
 // @noframes
-// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/twitch-cinema-plus.png
+// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/twitch-cinema-plus.png?v=2
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_addValueChangeListener
