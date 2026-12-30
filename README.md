@@ -1,12 +1,13 @@
 <h1 align="center">Userscripts</h1>
 
-<p align="center">Three scripts for watching videos in the browser.</p>
+<p align="center">Scripts for videos and chess in the browser.</p>
 
 | | Script | What it does | |
 |:---:|---|---|:---:|
 | <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on the sites you choose | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
 | <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema+ icon"> | **[YouTube Cinema+](#youtube-cinema)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
 | <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema+ icon"> | **[Twitch Cinema+](#twitch-cinema)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
+| <img src="icons/chess-plus.png" width="64" height="64" alt="Chess Plus icon"> | **[Chess Plus](#chess-plus)** | Large board and large clocks for live games on Chess.com | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js) |
 
 ## How to install
 
@@ -59,12 +60,21 @@ The stream fills the window, and the chat floats over it on a transparent, blurr
 - Settings for the opacity and blur of the chat, the search bar, the refresh of the favorites and the animations
 - <kbd>Alt</kbd> + <kbd>T</kbd> goes back to Twitch's own theatre mode
 
+## Chess Plus
+
+A large board for live games on Chess.com with the clocks in plain sight, without theatre mode.
+
+- Your opponent's clock is right below their name, yours is right above your name
+- The clock of the player to move is green. Yours turns red under 30 seconds
+- The moves stay on the right of the board
+- Made for wide screens: under 1800 pixels, in theatre mode and on the other pages, Chess.com keeps its own layout
+
 ## Credits
 
 - YouTube Cinema+ is based on [Resize YT To Window Size](https://github.com/Zren/ResizeYoutubePlayerToWindowSize) by Zren (MIT).
 - YouPlayer includes a small copy of the [Roboto](https://github.com/googlefonts/roboto-3-classic) font (SIL Open Font License 1.1).
 
-These scripts are not affiliated with YouTube, Twitch or any other site.
+These scripts are not affiliated with YouTube, Twitch, Chess.com or any other site.
 
 ## License
 
