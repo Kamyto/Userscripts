@@ -5,8 +5,8 @@
 | | Script | What it does | |
 |:---:|---|---|:---:|
 | <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on the sites you choose | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
-| <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema+ icon"> | **[YouTube Cinema+](#youtube-cinema)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
-| <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema+ icon"> | **[Twitch Cinema+](#twitch-cinema)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
+| <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema Plus icon"> | **[YouTube Cinema Plus](#youtube-cinema-plus)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
+| <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema Plus icon"> | **[Twitch Cinema Plus](#twitch-cinema-plus)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
 | <img src="icons/chess-plus.png" width="64" height="64" alt="Chess Plus icon"> | **[Chess Plus](#chess-plus)** | Large board and large clocks for live games on Chess.com | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js) |
 
 ## How to install
@@ -43,7 +43,7 @@ Replaces the video players of websites with a single one: full-width progress ba
 | <kbd>C</kbd> | Subtitles |
 | <kbd>&lt;</kbd> <kbd>&gt;</kbd> | Speed |
 
-## YouTube Cinema+
+## YouTube Cinema Plus
 
 The player fills the whole window, and the rest of YouTube is right below it: scroll down for the search bar, the description and the comments.
 
@@ -51,7 +51,7 @@ The player fills the whole window, and the rest of YouTube is right below it: sc
 - Your choice is remembered after the browser restarts
 - YouTube's Ambient mode keeps working
 
-## Twitch Cinema+
+## Twitch Cinema Plus
 
 The stream fills the window, and the chat floats over it on a transparent, blurred background. The rest of Twitch is right below: scroll down to reach it.
 
@@ -71,7 +71,7 @@ A large board for live games on Chess.com with the clocks in plain sight, withou
 
 ## Credits
 
-- YouTube Cinema+ is based on [Resize YT To Window Size](https://github.com/Zren/ResizeYoutubePlayerToWindowSize) by Zren (MIT).
+- YouTube Cinema Plus is based on [Resize YT To Window Size](https://github.com/Zren/ResizeYoutubePlayerToWindowSize) by Zren (MIT).
 - YouPlayer includes a small copy of the [Roboto](https://github.com/googlefonts/roboto-3-classic) font (SIL Open Font License 1.1).
 
 These scripts are not affiliated with YouTube, Twitch, Chess.com or any other site.
