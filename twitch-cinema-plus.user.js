@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name         Twitch Cinema+
+// @name:en      Twitch Cinema Plus
+// @name:it      Twitch Cinema Plus
 // @namespace    local.twitch-fullwindow-favorites
-// @version      6.2.4
+// @version      6.2.5
 // @description  The video fills the window above the Twitch header, with the chat floating over it on a transparent, blurred background. Favorite channels are pinned in the top bar and at the top of the sidebar. The top bar is tidied up without moving Twitch's own buttons. Settings panel included.
 // @author       Kamyto
 // @license      MIT
@@ -549,7 +551,7 @@ html.${MOTION}.${ON} .right-column__toggle-visibility { transition: right 0.28s 
     if (!bar) {
       bar = Object.assign(document.createElement('div'), { id: 'tfp-favs', innerHTML: '<div class="tfp-strip"></div><span class="tfp-sep"></span>' +
         `<button type="button" class="tfp-btn tfp-star" data-tfp-tip="bottom">${SVG_STAR}</button>` +
-        `<button type="button" class="tfp-btn tfp-gear" data-tfp-tip="bottom" aria-label="Twitch Cinema+ settings" aria-expanded="false">${SVG_GEAR}</button>` });
+        `<button type="button" class="tfp-btn tfp-gear" data-tfp-tip="bottom" aria-label="Twitch Cinema Plus settings" aria-expanded="false">${SVG_GEAR}</button>` });
       [strip, , star, gear] = bar.children;
       strip.addEventListener('wheel', e => {   // vertical wheel scrolls the favorites sideways when they do not all fit
         if (strip.scrollWidth <= strip.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -642,8 +644,8 @@ html.${MOTION}.${ON} .right-column__toggle-visibility { transition: right 0.28s 
   function buildPanel() {
     panel = Object.assign(document.createElement('div'), { id: 'tfp-panel' });
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Twitch Cinema+ settings');
-    panel.innerHTML = `<div class="tfp-phead"><h2>Twitch Cinema+</h2><button type="button" class="tfp-btn tfp-close" aria-label="Close">${SVG_X}</button></div>` +
+    panel.setAttribute('aria-label', 'Twitch Cinema Plus settings');
+    panel.innerHTML = `<div class="tfp-phead"><h2>Twitch Cinema Plus</h2><button type="button" class="tfp-btn tfp-close" aria-label="Close">${SVG_X}</button></div>` +
       PANEL_ROWS.map(([key, label, shows]) => {
         const [, min, max, step] = SETTINGS[key];
         return `<label><span class="tfp-row"><span>${label}</span><output></output></span>` +
