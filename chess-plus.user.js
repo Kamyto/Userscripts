@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess Plus
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      2.0.0
+// @version      2.0.1
 // @description  Large board and large clocks for live games on Chess.com, without theatre mode. Each clock sits next to its player's name, and yours turns red under 30 seconds.
 // @author       Kamyto
 // @license      MIT
@@ -9,7 +9,7 @@
 // @supportURL   https://github.com/Kamyto/Userscripts/issues
 // @updateURL    https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js
 // @downloadURL  https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js
-// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/chess-plus.png
+// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/chess-plus.png?v=2
 // @match        https://www.chess.com/*
 // @run-at       document-start
 // @noframes
