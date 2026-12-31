@@ -74,7 +74,16 @@ A large board for live games on Chess.com with the clocks in plain sight, withou
 - YouTube Cinema Plus is based on [Resize YT To Window Size](https://github.com/Zren/ResizeYoutubePlayerToWindowSize) by Zren (MIT).
 - YouPlayer includes a small copy of the [Roboto](https://github.com/googlefonts/roboto-3-classic) font (SIL Open Font License 1.1).
 
-These scripts are not affiliated with YouTube, Twitch, Chess.com or any other site.
+The full notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Disclaimer
+
+- These are unofficial, personal projects. They are not affiliated with, endorsed by or sponsored by YouTube, Google, Twitch, Amazon, Chess.com or any other site.
+- YouTube, Twitch, Chess.com and all other names and trademarks belong to their respective owners. They are used here only to say which site each script works on.
+- The scripts change how a site looks in your own browser. The terms of a site may not allow this: read them first, and use the scripts at your own risk, including any effect on your account.
+- Chess Plus only moves and resizes parts of the page. It does not read the position, suggest moves or play for you. Chess.com may still restrict third-party software: if in doubt, turn it off while you play.
+- Download only videos you have the right to download.
+- The software is provided "as is", without warranty of any kind. See the [license](LICENSE).
 
 ## License
 
