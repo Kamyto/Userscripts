@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess Plus
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      2.1.1
+// @version      2.1.2
 // @description  Large board, clocks, captured pieces and move list for live games on Chess.com, without theatre mode. Your clock turns red under 30 seconds.
 // @author       Kamyto
 // @license      MIT
@@ -55,7 +55,7 @@
       [extra-left] 0 [board-layout] min-content [sidebar] minmax(var(--sidebarMinWidth), 58rem)
       [ad] var(--adWidth, 0) [right-gutter] 1fr [videos] 0 [extraneous-dom] 0;
 
-    &.pseudo-3d { --boardTopGutter: 2.5rem; }
+    &.pseudo-3d { --boardTopGutter: 4rem; }
     &.outside-coords { --gutterBoardToBottomPlayer: 2.4rem; }
     &.with-visible-evaluation { --cp-gap: calc(var(--evalAndGutter) + 1.6rem); }
 
