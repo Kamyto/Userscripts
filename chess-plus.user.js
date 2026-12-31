@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Chess Plus
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      2.0.1
-// @description  Large board and large clocks for live games on Chess.com, without theatre mode. Each clock sits next to its player's name, and yours turns red under 30 seconds.
+// @version      2.1.0
+// @description  Large board, clocks, captured pieces and move list for live games on Chess.com, without theatre mode. Your clock turns red under 30 seconds.
 // @author       Kamyto
 // @license      MIT
 // @homepageURL  https://github.com/Kamyto/Userscripts
@@ -23,6 +23,20 @@
   const LIVE = /^\/(game\/(live\/)?\d|live\b|play\/online\b)/;
   const root = document.documentElement;
 
+  // Captured pieces, redrawn because the site's own icons are too small to enlarge: [left edge, width, drawing]
+  const PIECES = {
+    pawn: [10, 25, '<circle cx="22.5" cy="14" r="7"/><path d="M15 36q1-11 5-16h5q4 5 5 16z"/><rect x="11" y="35" width="23" height="6" rx="2.5"/>'],
+    knight: [9, 27, '<path d="M13 36c0-8 8-10 7-16l-6 4-5-4 7-9 1-6 5 4c10 2 13 12 11 27z"/><rect x="10" y="35" width="25" height="6" rx="2.5"/>'],
+    bishop: [9, 27, '<circle cx="22.5" cy="6" r="3"/><path d="M22.5 9c6 4 9 9 7 14l-3 4 2 9h-12l2-9-3-4c-2-5 1-10 7-14z"/><rect x="10" y="35" width="25" height="6" rx="2.5"/>'],
+    rook: [8, 29, '<path d="M11 6h6v4h3V6h5v4h3V6h6v9l-4 4v12l3 5H12l3-5V19l-4-4z"/><rect x="9" y="35" width="27" height="6" rx="2.5"/>'],
+    queen: [4.5, 36, '<path d="M8 13l7 9 1-13 6.5 12L29 9l1 13 7-9-5 23H13z"/><circle cx="8" cy="12" r="2.6"/><circle cx="16" cy="8" r="2.6"/><circle cx="29" cy="8" r="2.6"/><circle cx="37" cy="12" r="2.6"/><rect x="11" y="35" width="23" height="6" rx="2.5"/>'],
+  };
+  const COLORS = { w: 'fill="#f4f1ea"', b: 'fill="#4a4743" stroke="#cfcac1" stroke-width="1.6"' };
+  const pieceRules = Object.entries(PIECES).flatMap(([name, [x, width, shape]]) => Object.entries(COLORS).map(([side, paint]) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} 2 ${width} 40"><g ${paint}>${shape}</g></svg>`;
+    return `[class*="pieces-${side}-"][class*="${name}"] { --w: ${width / 40}; background-image: url("data:image/svg+xml,${encodeURIComponent(svg)}"); }`;
+  })).join('\n') + [2, 3, 4, 5, 6, 7, 8].map(n => `[class*="-${n}-"] { --n: ${n}; }`).join('\n');
+
   const style = document.createElement('style');
   style.textContent = `
 @media (min-width: 1800px) {
@@ -38,7 +52,7 @@
     padding-inline: 0;
     grid-template-columns:
       [left-gutter] calc(max(var(--cp-side), 50vw - var(--boardWidth) / 2 - 30.2rem) - var(--evalAndGutter))
-      [extra-left] 0 [board-layout] min-content [sidebar] minmax(var(--sidebarMinWidth), 42rem)
+      [extra-left] 0 [board-layout] min-content [sidebar] minmax(var(--sidebarMinWidth), 58rem)
       [ad] var(--adWidth, 0) [right-gutter] 1fr [videos] 0 [extraneous-dom] 0;
 
     &.pseudo-3d { --boardTopGutter: 2.5rem; }
@@ -56,13 +70,29 @@
       &.board-layout-bottom { top: auto; bottom: calc(100% - var(--boardHeight)); }
     }
     .board-layout-player {
-      .player-component { flex-direction: column; align-items: stretch; gap: 1.4rem; }
-      .player-bottom { flex-direction: column-reverse; }
-      .player-playerContent { flex: none; width: 100%; }
-      @container (min-width: 260px) { .player-playerContent { zoom: 1.3; } }
+      .player-component { display: grid; grid: "avatar name" 1fr "avatar sub" auto "clock clock" auto "pieces pieces" auto / auto 1fr; column-gap: 1.2rem; }
+      .player-bottom { grid: "pieces pieces" auto "clock clock" auto "avatar name" 1fr "avatar sub" auto / auto 1fr; }
+      .player-playerContent, .player-tagline { display: contents; }
+      .player-avatar { grid-area: avatar; }
+      .player-tagline > * { grid-area: sub; }
+      .player-tagline > .cc-user-block-component { grid-area: name; align-self: center; }
+      @container (min-width: 260px) { .player-avatar, .player-tagline > :not(.player-pieces) { zoom: 1.3; } }
+
+      /* Captured pieces: pawns on the first row, the others below */
+      .player-tagline > .player-pieces {
+        grid-area: pieces; display: block; padding: 1.4rem 1.6rem; border-radius: .8rem; background: #262421;
+        &:has(.captured-pieces-icons:empty + :empty) { visibility: hidden; }
+        > div { display: flex; align-items: center; justify-content: space-between; }
+      }
+      .captured-pieces-icons:not(:empty) { flex: 1; display: flex; flex-wrap: wrap; gap: .4rem; --h: 3.2rem; }
+      @container (min-width: 300px) { .captured-pieces-icons:not(:empty) { --h: 4.2rem; } }
+      .captured-pieces-icons > * { flex: none; margin: 0; height: var(--h); width: calc(var(--n, 1) * var(--w) * var(--h)); background-position: 0 0; background-repeat: repeat-x; background-size: auto 100%; }
+      .captured-pieces-icons > [class*="pawn"] { margin-right: 100%; }
+      ${pieceRules}
+      .captured-pieces-score { font-size: 3.2rem; font-weight: 700; line-height: 1; color: #a6d96f; }
 
       .clock-component {
-        flex: none; justify-content: center; width: 100%; min-width: 0; max-width: none; height: auto;
+        grid-area: clock; margin-block: 1.4rem; justify-content: center; width: 100%; min-width: 0; max-width: none; height: auto;
         padding: 1.4rem 1rem; border-radius: .8rem; opacity: 1; background: #1f1e1b;
         span { font-size: calc(135cqw / var(--cp-chars, 5)); line-height: 1; white-space: nowrap; opacity: 1; color: #a3a19c; text-shadow: none; }
         &.clock-player-turn { background: #81b64c; span { color: #1b1a18; } }
@@ -71,6 +101,9 @@
       }
       .clock-icon-icon { display: none; }
     }
+
+    .board-layout-sidebar { container-type: inline-size; }
+    @container (min-width: 540px) { .sidebar-component { zoom: 1.5; } }
   }
 }`;
 
