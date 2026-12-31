@@ -7,7 +7,7 @@
 | <img src="icons/youplayer.png" width="64" height="64" alt="YouPlayer icon"> | **[YouPlayer](#youplayer)** | One clean player on the sites you choose | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youplayer.user.js) |
 | <img src="icons/youtube-cinema-plus.png" width="64" height="64" alt="YouTube Cinema Plus icon"> | **[YouTube Cinema Plus](#youtube-cinema-plus)** | The YouTube video fills the window | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js) |
 | <img src="icons/twitch-cinema-plus.png" width="64" height="64" alt="Twitch Cinema Plus icon"> | **[Twitch Cinema Plus](#twitch-cinema-plus)** | Full window streams with the chat over the video, and pinned favorites | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/twitch-cinema-plus.user.js) |
-| <img src="icons/chess-plus.png" width="64" height="64" alt="Chess Plus icon"> | **[Chess Plus](#chess-plus)** | Large board and large clocks for live games on Chess.com | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js) |
+| <img src="icons/chess-plus.png" width="64" height="64" alt="Chess Plus icon"> | **[Chess Plus](#chess-plus)** | Large board, clocks and captured pieces for live games on Chess.com | [**Install**](https://raw.githubusercontent.com/Kamyto/Userscripts/main/chess-plus.user.js) |
 
 ## How to install
 
@@ -66,7 +66,8 @@ A large board for live games on Chess.com with the clocks in plain sight, withou
 
 - Your opponent's clock is right below their name, yours is right above your name
 - The clock of the player to move is green. Yours turns red under 30 seconds
-- The moves stay on the right of the board
+- Captured pieces are redrawn larger next to each clock, with the point advantage: pawns on the first row, the others below
+- The moves stay on the right of the board, in a wider panel with larger text when there is room
 - Made for wide screens: under 1800 pixels, in theatre mode and on the other pages, Chess.com keeps its own layout
 
 ## Credits
