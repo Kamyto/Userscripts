@@ -3,7 +3,7 @@
 // @name:en      YouTube Cinema Plus
 // @name:it      YouTube Cinema Plus
 // @namespace    youtubecinemaplus
-// @version      2026.15
+// @version      2026.16
 // @description  Fills the window with the YouTube player and moves the masthead below the video. T switches between the full window player and the classic YouTube view. Keeps YouTube's native Ambient mode.
 // @author       Kamyto
 // @license      MIT
@@ -11,7 +11,7 @@
 // @supportURL   https://github.com/Kamyto/Userscripts/issues
 // @updateURL    https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js
 // @downloadURL  https://raw.githubusercontent.com/Kamyto/Userscripts/main/youtube-cinema-plus.user.js
-// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/youtube-cinema-plus.png?v=2
+// @icon         https://raw.githubusercontent.com/Kamyto/Userscripts/main/icons/youtube-cinema-plus.png?v=3
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @noframes
