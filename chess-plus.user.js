@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess Plus
 // @namespace    https://github.com/Kamyto/Userscripts
-// @version      2.1.0
+// @version      2.1.1
 // @description  Large board, clocks, captured pieces and move list for live games on Chess.com, without theatre mode. Your clock turns red under 30 seconds.
 // @author       Kamyto
 // @license      MIT
@@ -70,13 +70,15 @@
       &.board-layout-bottom { top: auto; bottom: calc(100% - var(--boardHeight)); }
     }
     .board-layout-player {
-      .player-component { display: grid; grid: "avatar name" 1fr "avatar sub" auto "clock clock" auto "pieces pieces" auto / auto 1fr; column-gap: 1.2rem; }
-      .player-bottom { grid: "pieces pieces" auto "clock clock" auto "avatar name" 1fr "avatar sub" auto / auto 1fr; }
+      .player-component { display: grid; grid: "avatar name score" 1fr "avatar sub score" auto "clock clock clock" auto "pieces pieces pieces" auto / auto 1fr auto; column-gap: 1.2rem; }
+      .player-bottom { grid: "pieces pieces pieces" auto "clock clock clock" auto "avatar name score" 1fr "avatar sub score" auto / auto 1fr auto; }
       .player-playerContent, .player-tagline { display: contents; }
-      .player-avatar { grid-area: avatar; }
-      .player-tagline > * { grid-area: sub; }
-      .player-tagline > .cc-user-block-component { grid-area: name; align-self: center; }
-      @container (min-width: 260px) { .player-avatar, .player-tagline > :not(.player-pieces) { zoom: 1.3; } }
+      /* Anything not listed below, such as the score of a series of rematches, goes to the right of the name */
+      :is(.player-playerContent, .player-tagline) > * { grid-area: score; align-self: center; }
+      .player-playerContent > .player-avatar { grid-area: avatar; }
+      .player-tagline > .cc-user-block-component { grid-area: name; min-width: 0; }
+      .player-tagline > .player-game-over-component { grid-area: sub; }
+      @container (min-width: 260px) { .player-playerContent > :not(.player-tagline), .player-tagline > :not(.player-pieces) { zoom: 1.3; } }
 
       /* Captured pieces: pawns on the first row, the others below */
       .player-tagline > .player-pieces {
